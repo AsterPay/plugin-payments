@@ -1,0 +1,5 @@
+# Assets folder
+# Add the following files before publishing to the registry:
+# - logo.png (400x400px) - Plugin logo
+# - banner.png (1280x640px) - Plugin banner
+# - screenshot.png - Demo screenshot

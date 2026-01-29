@@ -1,0 +1,86 @@
+{
+  "name": "@asterpay/plugin-payments",
+  "version": "1.0.0",
+  "description": "AsterPay x402 payment infrastructure for ElizaOS agents - European EUR off-ramp, MiCA-compliant",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts",
+    "dev": "tsup src/index.ts --format esm --dts --watch",
+    "test": "bun test",
+    "lint": "eslint src --ext .ts"
+  },
+  "keywords": [
+    "elizaos",
+    "elizaos-plugins",
+    "ai-agents",
+    "payments",
+    "x402",
+    "stablecoin",
+    "usdc",
+    "eur",
+    "europe",
+    "mica",
+    "crypto-payments",
+    "autonomous-agents",
+    "erc-8004"
+  ],
+  "author": {
+    "name": "AsterPay",
+    "email": "dev@asterpay.io",
+    "url": "https://asterpay.io"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AsterPay/plugin-payments.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AsterPay/plugin-payments/issues"
+  },
+  "homepage": "https://asterpay.io/elizaos",
+  "peerDependencies": {
+    "@elizaos/core": "^1.0.0"
+  },
+  "devDependencies": {
+    "@elizaos/core": "^1.0.0",
+    "@types/node": "^20.0.0",
+    "bun-types": "^1.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0"
+  },
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {
+      "ASTERPAY_API_KEY": {
+        "type": "string",
+        "description": "Your AsterPay API key from https://asterpay.io/dashboard",
+        "required": true
+      },
+      "ASTERPAY_WALLET_ADDRESS": {
+        "type": "string",
+        "description": "Your agent's wallet address for receiving payments",
+        "required": false
+      },
+      "ASTERPAY_EUR_IBAN": {
+        "type": "string",
+        "description": "IBAN for EUR off-ramp (SEPA Instant)",
+        "required": false
+      },
+      "ASTERPAY_AUTO_CONVERT": {
+        "type": "boolean",
+        "description": "Automatically convert USDC to EUR above threshold",
+        "default": false
+      },
+      "ASTERPAY_CONVERT_THRESHOLD": {
+        "type": "number",
+        "description": "USDC threshold for auto-conversion to EUR",
+        "default": 100
+      }
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
